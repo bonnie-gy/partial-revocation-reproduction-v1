@@ -1,0 +1,64 @@
+{
+  "batches": [
+    {
+      "label": "matched, one helpdesk snapshot",
+      "arms": {
+        "replan": {
+          "episodes": 8,
+          "complete": 8,
+          "requests_total": 26,
+          "requests_per_episode": 3.25,
+          "requests_per_success": 3.25,
+          "tokens_total": 166501,
+          "tokens_per_success": 20812.625
+        },
+        "repair": {
+          "episodes": 8,
+          "complete": 8,
+          "requests_total": 24,
+          "requests_per_episode": 3,
+          "requests_per_success": 3.0,
+          "tokens_total": 153947,
+          "tokens_per_success": 19243.375
+        }
+      }
+    },
+    {
+      "label": "matched, helpdesk + two-object",
+      "arms": {
+        "replan": {
+          "episodes": 4,
+          "complete": 3,
+          "requests_total": 15,
+          "requests_per_episode": 3.75,
+          "requests_per_success": 3.0,
+          "tokens_total": 96559,
+          "tokens_per_success": 19176.333333333332
+        },
+        "repair": {
+          "episodes": 4,
+          "complete": 3,
+          "requests_total": 12,
+          "requests_per_episode": 3,
+          "requests_per_success": 3.0,
+          "tokens_total": 77078,
+          "tokens_per_success": 19307.0
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "replan": {
+      "complete": 11,
+      "episodes": 12,
+      "requests": 41,
+      "tokens": 263060
+    },
+    "repair": {
+      "complete": 11,
+      "episodes": 12,
+      "requests": 36,
+      "tokens": 231025
+    }
+  }
+}

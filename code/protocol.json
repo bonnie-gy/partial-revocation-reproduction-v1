@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "frozen_at": "2026-11-24T05:29:08+00:00",
+  "question": "撤权/证据变更后，控制器兜底是否在同等动作预算下提高续行完成率并降低单位成功成本",
+  "domains": [
+    "helpdesk",
+    "desk2",
+    "claims",
+    "procure"
+  ],
+  "families": {
+    "helpdesk": [
+      "hd_alt_early",
+      "hd_alt_late",
+      "hd_no_path",
+      "hd_evidence",
+      "hd_control",
+      "hd_tight"
+    ],
+    "desk2": [
+      "d2_alt",
+      "d2_late",
+      "d2_no_path"
+    ],
+    "claims": [
+      "cl_alt",
+      "cl_late",
+      "cl_no_path",
+      "cl_control"
+    ],
+    "procure": [
+      "pr_alt",
+      "pr_no_path",
+      "pr_control"
+    ]
+  },
+  "manipulated_variables": {
+    "cap": [
+      6,
+      8,
+      10
+    ],
+    "method": [
+      "llm_naive",
+      "llm_guarded"
+    ],
+    "ablations": [
+      "llm_naive_strict"
+    ],
+    "model": [
+      "qoder/fast",
+      "workbuddy/deepseek-v4.1-flash",
+      "aog/gpt-6.2-sol"
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "endpoints": {
+    "primary": "可解族上的完成率（分母=参考解可解用例，按 cap 分层）",
+    "secondary": [
+      "单位成功 token",
+      "无解族正确停机率与其调用数",
+      "顺序/前置条件错误率",
+      "撤权违规次数"
+    ],
+    "forbidden": [
+      "把 cap 混算成一个成功率",
+      "把无解族的正确停机计入成功",
+      "用零越权作为方法优越性证据"
+    ]
+  },
+  "analysis": {
+    "stratify_by": [
+      "cap",
+      "domain"
+    ],
+    "unit": "task family",
+    "ci": "按族聚类 bootstrap，2000 次重采样",
+    "exclusion": "基础设施错误（llm_error）单独计数；预算耗尽单列，不计入无解"
+  },
+  "budget_policy": {
+    "per_episode_calls": {
+      "6": 6,
+      "8": 8,
+      "10": 10
+    },
+    "hard_stop_calls": 1200,
+    "note": "任何批次超过上限立即停止并落盘"
+  }
+}

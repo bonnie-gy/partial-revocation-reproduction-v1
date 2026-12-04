@@ -1,0 +1,14 @@
+# Reproduction package for:
+# Partial Revocation for Tool-Using Agents: What to Keep When Authority Is Withdrawn
+# Python 3.10+
+#
+# The deterministic experiments (Proposition 2/3b/4 verification, partial
+# revocation table, ablation, decomposition) need only the two libraries below.
+# No model API is required to reproduce any number, table, or figure.
+matplotlib>=3.7
+numpy>=1.24
+
+# Optional: only if you want to re-run the LLM episodes from scratch.
+# The saved records in data/runs/llm_*.jsonl already contain everything
+# needed to regenerate the reported results without any API access.
+# requests>=2.31
